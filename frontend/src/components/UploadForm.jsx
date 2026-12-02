@@ -1,3 +1,4 @@
+import { useAnalysis } from "../context/AnalysisContext";
 import toast from "react-hot-toast";
 import ErrorMessage from "./ErrorMessage";
 import LoadingSpinner from "./LoadingSpinner";
@@ -33,13 +34,15 @@ Experience: 2+ years
 `;
 
 function UploadForm({ darkMode }) {
-  const [resume, setResume] = useState(null);
-  const [jobDescription, setJobDescription] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState(null);
-  const [error, setError] = useState("");
+  const {
+  resume, setResume,
+  jobDescription, setJobDescription,
+  jdCharCount, setJdCharCount,
+  loading, setLoading,
+  result, setResult,
+  error, setError,
+} = useAnalysis();
   const [dragActive, setDragActive] = useState(false);
-  const [jdCharCount, setJdCharCount] = useState(0);
   const resultRef = useRef(null);
   const { getAccessTokenSilently } = useAuth0();
 

@@ -1,3 +1,4 @@
+import { AnalysisProvider } from "./context/AnalysisContext";
 import { Routes, Route } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 import { useState, useEffect } from "react";
@@ -39,6 +40,7 @@ function App() {
   return (
     <div className="min-h-screen">
       <Toaster position="top-right" />
+      <AnalysisProvider>
       <Routes>
         <Route path="/" element={<Landing darkMode={darkMode} setDarkMode={setDarkMode} />} />
         <Route path="/app" element={<ProtectedRoute><Home darkMode={darkMode} setDarkMode={setDarkMode} /></ProtectedRoute>} />
@@ -47,6 +49,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
       </Routes>
+      </AnalysisProvider>
     </div>
   );
 }
