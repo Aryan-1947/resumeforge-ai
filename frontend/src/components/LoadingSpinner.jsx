@@ -10,7 +10,7 @@ function LoadingSpinner() {
         Analyzing...
       </p>
       <p className="text-xs font-mono mb-6" style={{ color: 'var(--text-faint)' }}>
-        This usually takes 15–30 seconds
+        This usually takes 5–7 seconds
       </p>
       <div className="flex flex-wrap justify-center gap-2">
         {steps.map((step) => (

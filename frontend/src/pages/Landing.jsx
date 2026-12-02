@@ -8,7 +8,7 @@ import { useNavigate } from "react-router-dom";
 const stats = [
   { value: "95%", label: "ATS PASS RATE" },
   { value: "3x", label: "MORE INTERVIEWS" },
-  { value: "< 30s", label: "ANALYSIS TIME" },
+  { value: "< 5s", label: "ANALYSIS TIME" },
   { value: "100%", label: "AI POWERED" },
 ];
 
@@ -96,7 +96,7 @@ function Landing({ darkMode, setDarkMode }) {
           <p className="text-lg max-w-2xl leading-relaxed mb-10" style={{ color: 'var(--text-muted)' }}>
             Upload your resume, paste a job description, and get a precise ATS score,
             AI-powered rewrites, skill gap analysis, and a tailored cover letter —
-            all in under 30 seconds.
+            all in under 5–7 seconds.
           </p>
           <button
             onClick={handleGetStarted}
