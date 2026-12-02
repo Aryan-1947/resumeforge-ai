@@ -1,5 +1,5 @@
 import re
-from agents.llm_setup import llm
+from agents.llm_setup import invoke_llm
 
 
 def clean_rewritten_resume(text):
@@ -692,6 +692,10 @@ REWRITE INSTRUCTIONS
 - Avoid decorative formatting
 - Keep section headers simple
 - Use plain professional formatting only
+- Keep EVERY section, job, project and bullet from the original resume
+- Do NOT summarize, shorten or merge content
+- The output must be roughly the same length as the original resume
+- Start every bullet with "- "
 
 ==================================================
 GOOD REWRITE EXAMPLES
@@ -733,12 +737,12 @@ OUTPUT REQUIREMENTS
 - Do NOT generate commentary
 """
 
-    response = llm.invoke(prompt)
+    rewritten_resume = invoke_llm(prompt)
 
-    rewritten_resume = response.content
+    # Safety net: never return an empty or heavily truncated resume
+    if len(rewritten_resume.split()) < 0.5 * len(resume_text.split()):
+        return resume_text.strip()
 
-    cleaned_resume = clean_rewritten_resume(
-    rewritten_resume
-)
+    cleaned_resume = clean_rewritten_resume(rewritten_resume)
 
     return cleaned_resume

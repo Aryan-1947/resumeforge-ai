@@ -1,5 +1,5 @@
 import re
-from agents.llm_setup import llm
+from agents.llm_setup import invoke_llm
 
 def clean_suggestions(text):
 
@@ -330,53 +330,27 @@ def generate_role_specific_guidance(
 
 def format_suggestions_output(text):
 
-    replacements = {
+    headings = [
+        "ATS Score Analysis",
+        "Most Important Missing Areas",
+        "Technical Improvement Suggestions",
+        "Resume Wording Improvement Suggestions",
+        "Project Improvement Suggestions",
+        "Experience-Specific Suggestions",
+        "Role-Specific Suggestions",
+        "ATS Optimization Suggestions",
+        "Strategic Career Improvement Advice",
+    ]
 
-        "ATS Score Analysis":
-            "\n# ATS Score Analysis\n",
+    for heading in headings:
+        text = re.sub(
+            rf"^[ \t]*(?:#+[ \t]*)?(?:\d+[.)][ \t]*)?(?:\*\*)?{re.escape(heading)}(?:\*\*)?[ \t]*:?[ \t]*$",
+            f"\n# {heading}\n",
+            text,
+            flags=re.IGNORECASE | re.MULTILINE,
+        )
 
-        "Most Important Missing Areas":
-            "\n# Most Important Missing Areas\n",
-
-        "Technical Improvement Suggestions":
-            "\n# Technical Improvement Suggestions\n",
-
-        "Resume Wording Improvement Suggestions":
-            "\n# Resume Wording Improvement Suggestions\n",
-
-        "Project Improvement Suggestions":
-            "\n# Project Improvement Suggestions\n",
-
-        "Experience-Specific Suggestions":
-            "\n# Experience-Specific Suggestions\n",
-
-        "Role-Specific Suggestions":
-            "\n# Role-Specific Suggestions\n",
-
-        "ATS Optimization Suggestions":
-            "\n# ATS Optimization Suggestions\n",
-
-        "Strategic Career Improvement Advice":
-            "\n# Strategic Career Improvement Advice\n"
-    }
-
-    # -----------------------------------
-    # ADD HEADINGS
-    # -----------------------------------
-
-    for old, new in replacements.items():
-
-        text = text.replace(old, new)
-
-    # -----------------------------------
-    # CLEAN EXCESSIVE NEWLINES
-    # -----------------------------------
-
-    text = re.sub(
-        r"\n{3,}",
-        "\n\n",
-        text
-    )
+    text = re.sub(r"\n{3,}", "\n\n", text)
 
     return text.strip()
 
@@ -555,22 +529,41 @@ You MUST NEVER:
 - suggest fake certifications
 
 ==================================================
-OUTPUT STYLE
+OUTPUT FORMAT (FOLLOW EXACTLY)
 ==================================================
 
-- concise
-- professional
-- recruiter-style
-- actionable
-- realistic
-- well-structured
+Use exactly these 9 headings, in this order. Put each on its own line,
+starting with "# ", with NO numbering:
+
+# ATS Score Analysis
+# Most Important Missing Areas
+# Technical Improvement Suggestions
+# Resume Wording Improvement Suggestions
+# Project Improvement Suggestions
+# Experience-Specific Suggestions
+# Role-Specific Suggestions
+# ATS Optimization Suggestions
+# Strategic Career Improvement Advice
+
+Under "# ATS Score Analysis" write one short paragraph (2-3 sentences).
+Under every other heading write 3 to 4 numbered items in this form:
+1. Short title: one or two sentences of explanation.
+
+FORMAT RULES:
+- Do NOT use tables
+- Do NOT use bold (**) or any markdown except the "# " headings
+- Do NOT number the headings
+- Do NOT add an introduction or a closing remark
+
+NUMBERS AND FACTS:
+- NEVER invent metrics, percentages, uptime figures, user counts, team sizes, events or certifications
+- When suggesting quantified wording, use placeholders like [X%] or [N users] for the candidate to fill in with real data
+- Only build suggestions on what is actually in the parsed resume
 
 Return ONLY the suggestions.
 """
 
-    response = llm.invoke(prompt)
-
-    suggestions = response.content
+    suggestions = invoke_llm(prompt)
 
     cleaned_suggestions = clean_suggestions(
     suggestions

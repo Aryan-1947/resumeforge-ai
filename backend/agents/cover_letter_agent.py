@@ -1,4 +1,4 @@
-from agents.llm_setup import llm
+from agents.llm_setup import invoke_llm
 
 
 def generate_cover_letter(
@@ -25,7 +25,6 @@ STRICT RULES:
 - ONLY use information explicitly available
 - Keep the tone professional and realistic
 - Tailor naturally to the target role
-- Keep it concise
 
 ==============================
 JOB DESCRIPTION:
@@ -53,6 +52,14 @@ RESUME:
 OUTPUT REQUIREMENTS:
 ==============================
 
+Write exactly 4 short paragraphs, separated by one blank line:
+1. Introduction: the role you are applying for and why you fit it
+2. Your most relevant job experience from the resume
+3. Your other experience, internships or projects from the resume
+4. A brief closing expressing interest in the role
+
+- Total length: 180 to 250 words
+- Do NOT write it as a single paragraph
 - Return ONLY the cover letter body
 - No placeholders
 - No addresses
@@ -61,6 +68,4 @@ OUTPUT REQUIREMENTS:
 - No explanations
 """
 
-    response = llm.invoke(prompt)
-
-    return response.content
+    return invoke_llm(prompt)
